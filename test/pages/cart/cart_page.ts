@@ -23,13 +23,6 @@ class CartPage {
         }
     }
 
-    async isProductInCart(productName: string){
-        await new Promise(resolve => setTimeout(resolve, 2000));
-        const product = await $(`//android.widget.TextView[@text="${productName}"]`);
-        await product.scrollIntoView();
-        return product.isDisplayed();
-    }
-
     async swipeProduct() {
         const element = $('(//android.view.ViewGroup[@content-desc="test-Item"])[1]');
         await Gestures.swipe(element, 'left');

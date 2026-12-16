@@ -43,10 +43,9 @@ describe('Validate the correct behavior of the cart functionality on the app', (
         })
 
         await AllureHelper.step('Verify that all selected products are correctly listed in the shopping cart', async () => {
-            for (const name of productNames) {
-                const isVisible = await CartPage.isProductInCart(name);
-                expect(isVisible).toBe(true);
-            }
+            await expect(CartPage.cartList).toBeElementsArrayOfSize({ gte: 1 });
+            const actualNames = await CartPage.getCartProductNames();
+            expect(actualNames.sort()).toEqual([...productNames].sort());
         })
     })
 
