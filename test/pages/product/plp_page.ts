@@ -8,6 +8,18 @@ class ProductListPage {
     public get productsItem() { return $$('~test-Item'); }
     public get dropZone() { return $('~test-Cart drop zone'); }
 
+    private productTitleSelector(name: string) {
+        return `//android.widget.TextView[@content-desc="test-Item title" and @text="${name}"]`;
+    }
+
+    public productNameFor(name: string) {
+        return $(this.productTitleSelector(name));
+    }
+
+    public productPriceFor(name: string) {
+        return $(`${this.productTitleSelector(name)}/ancestor::*[@content-desc="test-Item"][1]//android.widget.TextView[@content-desc="test-Price"]`);
+    }
+
     async clickMenuButton() {
         await this.menuBtn.click();
     }
@@ -18,10 +30,6 @@ class ProductListPage {
 
     async getTotalOfProductsOnCart() {
         return await this.shoppingCartBtn.$('//android.widget.TextView[@text]').getText();
-    }
-
-    async getProductsHeader() {
-        return await this.productsHeader.getText();
     }
 
     async getProductsList() {
@@ -59,18 +67,11 @@ class ProductListPage {
     }
 
     async clickOnProduct(name: string) {
-        const productName = await $(`//android.widget.TextView[@content-desc="test-Item title" and @text="${name}"]`);
+        const productName = this.productNameFor(name);
         await productName.scrollIntoView();
         await productName.click();
     }
 
-    async getProductName(position: number) {
-        return await $(`(//android.widget.TextView[@content-desc='test-Item title'])[${position}]`).getText();
-    }
-
-    async getProductPrice(position: number) {
-        return await $(`(//android.widget.TextView[@content-desc='test-Price'])[${position}]`).getText();
-    }
 }
 
 export default new ProductListPage();
