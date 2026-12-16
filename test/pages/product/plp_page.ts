@@ -21,6 +21,10 @@ class ProductListPage {
         return $(`${this.productTitleSelector(name)}/ancestor::*[@content-desc="test-Item"][1]//android.widget.TextView[@content-desc="test-Price"]`);
     }
 
+    public productDragHandleFor(name: string) {
+        return $(`${this.productTitleSelector(name)}/ancestor::*[@content-desc="test-Item"][1]//*[@content-desc="test-Drag Handle"]`);
+    }
+
     async clickMenuButton() {
         await this.menuBtn.click();
     }
@@ -60,11 +64,9 @@ class ProductListPage {
 
     async dragProductToCart(products: string[]) {
         await this.productsHeader.waitForDisplayed();
-        const product = await $('(//android.view.ViewGroup[@content-desc="test-Drag Handle"])[1]');
-
-        await this.handleProductsAction(products, async () => {
-            await Gestures.dragAndDrop(product, this.dropZone);
-        });
+        for (const name of products) {
+            await Gestures.dragAndDrop(this.productDragHandleFor(name), this.dropZone);
+        }
     }
 
     async clickOnProduct(name: string) {
