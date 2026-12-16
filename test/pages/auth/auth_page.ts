@@ -8,10 +8,6 @@ class AuthPage {
     public get errorMessage() { return $('//*[@content-desc="test-Error message"]//android.widget.TextView'); }
     public get standardUserCredentials() { return $('//android.widget.TextView[@text="standard_user"]'); }
 
-    async isLogoVisible() {
-        return await this.logoImage.isDisplayed();
-    }
-
     async typeUsername(username: string) {
         await this.usernameInput.setValue(username);
     }
@@ -22,10 +18,6 @@ class AuthPage {
 
     async clickLoginButton() {
         await this.loginBtn.click();
-    }
-
-    async getErrorMessage() {
-        return await this.errorMessage.getText();
     }
 
     async login() {

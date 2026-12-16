@@ -1,6 +1,38 @@
-/.idea/
+# Dependencies
 node_modules/
-/allure-report
-/allure-results
+
+# WebdriverIO
 /videos
+
+# Allure
+/allure-results
+/allure-report
+
+# Environment files
 .env
+
+# IDEs
+.idea/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Cache
+.eslintcache
+.cache
+
+# Coverage
+coverage/
+
+#Codex
+.codex
+analisis.md
+backlog.md
+plan.md
