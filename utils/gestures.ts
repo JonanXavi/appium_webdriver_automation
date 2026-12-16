@@ -19,6 +19,15 @@ export const Gestures = {
         });
     },
 
+    async scroll(element: ChainablePromiseElement, direction: "up" | "down") {
+        const canScrollMore = await driver.execute('mobile: scrollGesture', {
+            elementId: await element.elementId,
+            direction,
+            percent: 0.5,
+        });
+        return canScrollMore === true;
+    },
+
     async longPress(element: WebdriverIO.Element, duration = 3000) {
         await driver.execute('mobile: longClickGesture', {
             elementId: element.elementId,

@@ -1,4 +1,4 @@
-import { $, $$ } from '@wdio/globals';
+import { $ } from '@wdio/globals';
 import { Gestures } from "../../../utils/gestures.ts";
 
 class ProductListPage {
@@ -6,7 +6,7 @@ class ProductListPage {
     public get shoppingCartBtn() { return $('~test-Cart'); }
     public get cartCount() { return this.shoppingCartBtn.$('.//android.widget.TextView[@text]'); }
     public get productsHeader() { return $('//android.widget.TextView[@text=\"PRODUCTS\"]'); }
-    public get productsItem() { return $$('~test-Item'); }
+    public get productList() { return $('//android.widget.ScrollView'); }
     public get dropZone() { return $('~test-Cart drop zone'); }
 
     private productTitleSelector(name: string) {
@@ -21,6 +21,10 @@ class ProductListPage {
         return $(`${this.productTitleSelector(name)}/ancestor::*[@content-desc="test-Item"][1]//android.widget.TextView[@content-desc="test-Price"]`);
     }
 
+    public productAddButtonFor(name: string) {
+        return $(`${this.productTitleSelector(name)}/ancestor::*[@content-desc="test-Item"][1]//*[@content-desc="test-ADD TO CART"]`);
+    }
+
     public productDragHandleFor(name: string) {
         return $(`${this.productTitleSelector(name)}/ancestor::*[@content-desc="test-Item"][1]//*[@content-desc="test-Drag Handle"]`);
     }
@@ -33,29 +37,27 @@ class ProductListPage {
         await this.shoppingCartBtn.click();
     }
 
-    async getProductsList() {
-        return await this.productsItem;
-    }
-
-    private async handleProductsAction(products: string[], action: (item: WebdriverIO.Element) => Promise<void>) {
-        const items = await this.getProductsList();
-
-        for (const item of items) {
-            const titleText = await item.$('~test-Item title').getText();
-
-            if (products.includes(titleText)) {
-                const addToCartButton = await item.$('~test-ADD TO CART');
-                await addToCartButton.scrollIntoView();
-                await action(item);
-            }
+    private async findProductControl(name: string, locateControl: () => ChainablePromiseElement) {
+        for (const direction of ['up', 'down'] as const) {
+            let canScrollMore: boolean;
+            do {
+                const control = locateControl();
+                if (await control.isDisplayed()) return control;
+                canScrollMore = await Gestures.scroll(this.productList, direction);
+            } while (canScrollMore);
         }
+
+        const control = locateControl();
+        if (await control.isDisplayed()) return control;
+
+        throw new Error(`Could not find a control for product "${name}" in the catalog`);
     }
 
     async addProductsToCartFromPLP(products: string[]) {
-        await this.handleProductsAction(products, async (item) => {
-            const addToCartButton = await item.$('~test-ADD TO CART');
-            await addToCartButton.click();
-        });
+        for (const name of products) {
+            const addButton = await this.findProductControl(name, () => this.productAddButtonFor(name));
+            await addButton.click();
+        }
     }
 
     async dragProductToCart(products: string[]) {
