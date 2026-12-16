@@ -52,15 +52,16 @@ describe('Validate the correct behavior of the cart functionality on the app', (
 
     it('Confirm that dragging products to the cart correctly updates the cart count', async () => {
         const productNames = ['Sauce Labs Backpack', 'Sauce Labs Bike Light'];
-        const productsNumber = productNames.length;
+        const expectedCount = String(productNames.length);
 
         await AllureHelper.step('Select and drag multiple products into the shopping cart using drag and drop', async () => {
             await ProductListPage.dragProductToCart(productNames);
         })
 
         await AllureHelper.step('Verify that the cart icon displays the correct number of added products', async () => {
-            const actualProducts = await ProductListPage.getTotalOfProductsOnCart();
-            expect(actualProducts.length).toHaveText(String(productsNumber));
+            const cartCount = ProductListPage.cartCount;
+            await expect(cartCount).toBeDisplayed();
+            await expect(cartCount).toHaveText(expectedCount);
         })
     })
 

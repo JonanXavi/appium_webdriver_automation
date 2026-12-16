@@ -33,10 +33,6 @@ class ProductListPage {
         await this.shoppingCartBtn.click();
     }
 
-    async getTotalOfProductsOnCart() {
-        return await this.cartCount.getText();
-    }
-
     async getProductsList() {
         return await this.productsItem;
     }
