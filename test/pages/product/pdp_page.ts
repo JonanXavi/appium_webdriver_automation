@@ -11,18 +11,6 @@ class ProductDetailPage {
         await this.backToProductBtn.click();
     }
 
-    async getProductName() {
-        return await this.productName.getText();
-    }
-
-    async getProductDetail() {
-        return await this.productDetail.getText();
-    }
-
-    async getProductPrice() {
-        return await this.productPrice.getText();
-    }
-
     async clickAddToCartButton() {
         await this.productName.waitForDisplayed();
         await this.addToCartBtn.scrollIntoView();

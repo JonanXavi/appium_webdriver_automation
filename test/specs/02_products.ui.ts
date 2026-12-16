@@ -30,21 +30,27 @@ describe('Validate the correct behavior of the products on the app', () => {
     })
 
     it('Confirm that product details are correctly displayed on the Product Detail Page (PDP)', async () => {
-        const productsData = products;
-        const productsNumber = productsData.length;
-
-        for (let i = 0; i < productsNumber; i++) {
-            await AllureHelper.step(`Click on ${productsData[i].name} to open its Product Detail Page (PDP)`, async () => {
-                await ProductListPage.clickOnProduct(productsData[i].name);
+        for (const product of products) {
+            await AllureHelper.step(`Click on ${product.name} to open its Product Detail Page (PDP)`, async () => {
+                await ProductListPage.clickOnProduct(product.name);
             })
 
-            await AllureHelper.step('Verify that the product name, description, and price match the expected values', async () => {
-                const actualProductName = await ProductDetailPage.getProductName();
-                const actualProductDetail = await ProductDetailPage.getProductDetail();
-                const actualProductPrice = await ProductDetailPage.getProductPrice();
-                expect(actualProductName).toEqual(productsData[i].name);
-                expect(actualProductDetail).toEqual(productsData[i].description);
-                expect(actualProductPrice).toEqual(`$${productsData[i].price}`);
+            await AllureHelper.step(`Verify the detail name for ${product.name}`, async () => {
+                const productName = ProductDetailPage.productName;
+                await expect(productName).toBeDisplayed();
+                await expect(productName).toHaveText(product.name);
+            })
+
+            await AllureHelper.step(`Verify the detail description for ${product.name}`, async () => {
+                const productDescription = ProductDetailPage.productDetail;
+                await expect(productDescription).toBeDisplayed();
+                await expect(productDescription).toHaveText(product.description);
+            })
+
+            await AllureHelper.step(`Verify the detail price for ${product.name}`, async () => {
+                const productPrice = ProductDetailPage.productPrice;
+                await expect(productPrice).toBeDisplayed();
+                await expect(productPrice).toHaveText(`$${product.price}`);
             })
 
             await AllureHelper.step('Return to the Product Listing Page (PLP)', async () => {
