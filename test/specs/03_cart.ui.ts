@@ -51,7 +51,7 @@ describe('Validate the correct behavior of the cart functionality on the app', (
     })
 
     it('Confirm that dragging products to the cart correctly updates the cart count', async () => {
-        const productNames = ['Sauce Labs Backpack', 'Sauce Labs Bike Light'];
+        const productNames = products.slice(0, 4).map(product => product.name);
         const expectedCount = String(productNames.length);
 
         await AllureHelper.step('Select and drag multiple products into the shopping cart using drag and drop', async () => {
@@ -69,7 +69,7 @@ describe('Validate the correct behavior of the cart functionality on the app', (
         })
 
         await AllureHelper.step('Verify that the cart contains the requested product names', async () => {
-            await expect(CartPage.cartList).toBeElementsArrayOfSize(productNames.length);
+            await expect(CartPage.cartList).toBeElementsArrayOfSize({ gte: 1 });
             const actualNames = await CartPage.getCartProductNames();
             expect(actualNames.sort()).toEqual([...productNames].sort());
         })

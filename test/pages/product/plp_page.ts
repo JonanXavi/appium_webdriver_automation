@@ -63,7 +63,8 @@ class ProductListPage {
     async dragProductToCart(products: string[]) {
         await this.productsHeader.waitForDisplayed();
         for (const name of products) {
-            await Gestures.dragAndDrop(this.productDragHandleFor(name), this.dropZone);
+            const dragHandle = await this.findProductControl(name, () => this.productDragHandleFor(name));
+            await Gestures.dragAndDrop(dragHandle, this.dropZone);
         }
     }
 

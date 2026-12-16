@@ -1,12 +1,11 @@
 export const Gestures = {
-    async dragAndDrop(source: ChainablePromiseElement, target: ChainablePromiseElement) {
-        const sourceEl = await source;
+    async dragAndDrop(source: WebdriverIO.Element, target: ChainablePromiseElement) {
         const targetEl = await target;
 
-        await sourceEl.waitForEnabled();
+        await source.waitForEnabled();
         await targetEl.waitForEnabled();
 
-        await sourceEl.dragAndDrop(targetEl);
+        await source.dragAndDrop(targetEl);
     },
 
     async swipe(element: ChainablePromiseElement, direction: "left" | "right" | "up" | "down", percent = 0.75) {

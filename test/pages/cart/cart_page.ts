@@ -2,17 +2,25 @@ import { $, $$ } from '@wdio/globals';
 import { Gestures } from '../../../utils/gestures.ts';
 
 class CartPage {
-    public get cartList() { return $$('//*[@content-desc="test-Description"]//android.widget.TextView[1]'); }
+    public get cartList() { return $$('//*[@content-desc="test-Description"]/android.widget.TextView[1][following-sibling::android.widget.TextView]'); }
+    public get cartScrollView() { return $('//android.widget.ScrollView'); }
     public get deleteBtn() { return $('~test-Delete'); }
 
     async getCartProductNames() {
-        const names: string[] = [];
+        const namesByElementId = new Map<string, string>();
+        let canScrollMore = true;
 
-        for (const productName of await this.cartList) {
-            names.push((await productName.getText()).trim());
+        while (true) {
+            for (const productName of await this.cartList) {
+                if (!namesByElementId.has(productName.elementId)) {
+                    namesByElementId.set(productName.elementId, (await productName.getText()).trim());
+                }
+            }
+
+            if (!canScrollMore) return [...namesByElementId.values()];
+
+            canScrollMore = await Gestures.scroll(this.cartScrollView, 'down');
         }
-
-        return names;
     }
 
     async isProductInCart(productName: string){
