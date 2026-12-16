@@ -20,10 +20,6 @@ class ProductListPage {
         return await this.shoppingCartBtn.$('//android.widget.TextView[@text]').getText();
     }
 
-    async getProductsHeader() {
-        return await this.productsHeader.getText();
-    }
-
     async getProductsList() {
         return await this.productsItem;
     }

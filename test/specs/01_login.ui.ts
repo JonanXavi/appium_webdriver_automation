@@ -16,9 +16,9 @@ describe('Validate the correct behavior of the login functionality on the app', 
         })
 
         await AllureHelper.step('Verify that the "Username is required" validation message is displayed', async () => {
-            const actualUserErrorMessage = await AuthPage.getErrorMessage();
-            expect(AuthPage.errorMessage).toBeDisplayed();
-            expect(actualUserErrorMessage).toHaveText('Username is required');
+            const errorMessage = AuthPage.errorMessage;
+            await expect(errorMessage).toBeDisplayed();
+            await expect(errorMessage).toHaveText('Username is required');
         })
     })
 
@@ -34,9 +34,9 @@ describe('Validate the correct behavior of the login functionality on the app', 
         })
 
         await AllureHelper.step('Verify that the "Password is required" validation message is displayed', async () => {
-            const actualPasswordErrorMessage = await AuthPage.getErrorMessage();
-            expect(AuthPage.errorMessage).toBeDisplayed();
-            expect(actualPasswordErrorMessage).toHaveText('Password is required');
+            const errorMessage = AuthPage.errorMessage;
+            await expect(errorMessage).toBeDisplayed();
+            await expect(errorMessage).toHaveText('Password is required');
         })
     })
 
@@ -53,9 +53,9 @@ describe('Validate the correct behavior of the login functionality on the app', 
         })
 
         await AllureHelper.step('Verify that access is denied and an appropriate error message is displayed', async () => {
-            const actualAuthErrorMessage = await AuthPage.getErrorMessage();
-            expect(AuthPage.errorMessage).toBeDisplayed();
-            expect(actualAuthErrorMessage).toHaveText('Username and password do not match any user in this service.');
+            const errorMessage = AuthPage.errorMessage;
+            await expect(errorMessage).toBeDisplayed();
+            await expect(errorMessage).toHaveText('Username and password do not match any user in this service.');
         })
     })
 
@@ -72,9 +72,9 @@ describe('Validate the correct behavior of the login functionality on the app', 
         })
 
         await AllureHelper.step('Verify that access is denied and a corresponding error message is displayed', async () => {
-            const actualAuthErrorMessage = await AuthPage.getErrorMessage();
-            expect(AuthPage.errorMessage).toBeDisplayed();
-            expect(actualAuthErrorMessage).toHaveText('Sorry, this user has been locked out.');
+            const errorMessage = AuthPage.errorMessage;
+            await expect(errorMessage).toBeDisplayed();
+            await expect(errorMessage).toHaveText('Sorry, this user has been locked out.');
         })
     })
 
@@ -90,9 +90,8 @@ describe('Validate the correct behavior of the login functionality on the app', 
             await AuthPage.clickLoginButton();
         })
 
-        await AllureHelper.step('Verify that the user is successfully authenticated and granted access to the website', async () => {
-            const actualProductsHeader = await ProductListPage.getProductsHeader();
-            expect(actualProductsHeader).toHaveText('PRODUCTS');
+        await AllureHelper.step('Verify that the PRODUCTS header is displayed', async () => {
+            await expect(ProductListPage.productsHeader).toBeDisplayed();
         })
     })
 
@@ -110,8 +109,8 @@ describe('Validate the correct behavior of the login functionality on the app', 
         })
 
         await AllureHelper.step('Verify that the user is redirected to the login page and the application logo is visible', async () => {
-            const logoIsVisible = await AuthPage.isLogoVisible();
-            expect(logoIsVisible).toBe(true);
+            await expect(AuthPage.usernameInput).toBeDisplayed();
+            await expect(AuthPage.logoImage).toBeDisplayed();
         })
     })
 })
