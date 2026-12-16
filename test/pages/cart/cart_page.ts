@@ -5,16 +5,11 @@ class CartPage {
     public get cartList() { return $$('//*[@content-desc="test-Description"]//android.widget.TextView[1]'); }
     public get deleteBtn() { return $('~test-Delete'); }
 
-    async getCartProductNames(expectedCount: number) {
+    async getCartProductNames() {
         const names: string[] = [];
 
-        for (let i = 1; i <= expectedCount; i++) {
-            const locator = `(//android.view.ViewGroup[@content-desc="test-Description"]//android.widget.TextView[1])[${i}]`;
-            const productName = await $(locator);
-
-            await productName.scrollIntoView();
-            const name = (await productName.getText()).trim();
-            names.push(name);
+        for (const productName of await this.cartList) {
+            names.push((await productName.getText()).trim());
         }
 
         return names;

@@ -63,6 +63,16 @@ describe('Validate the correct behavior of the cart functionality on the app', (
             await expect(cartCount).toBeDisplayed();
             await expect(cartCount).toHaveText(expectedCount);
         })
+
+        await AllureHelper.step('Click the cart icon to open the shopping cart', async () => {
+            await ProductListPage.clickShoppingCartButton();
+        })
+
+        await AllureHelper.step('Verify that the cart contains the requested product names', async () => {
+            await expect(CartPage.cartList).toBeElementsArrayOfSize(productNames.length);
+            const actualNames = await CartPage.getCartProductNames();
+            expect(actualNames.sort()).toEqual([...productNames].sort());
+        })
     })
 
     it('Confirm that products can be removed from the cart using the swipe gesture', async () => {
