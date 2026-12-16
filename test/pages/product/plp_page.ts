@@ -4,6 +4,7 @@ import { Gestures } from "../../../utils/gestures.ts";
 class ProductListPage {
     public get menuBtn() { return $('~test-Menu'); }
     public get shoppingCartBtn() { return $('~test-Cart'); }
+    public get cartCount() { return this.shoppingCartBtn.$('.//android.widget.TextView[@text]'); }
     public get productsHeader() { return $('//android.widget.TextView[@text=\"PRODUCTS\"]'); }
     public get productsItem() { return $$('~test-Item'); }
     public get dropZone() { return $('~test-Cart drop zone'); }
@@ -29,7 +30,7 @@ class ProductListPage {
     }
 
     async getTotalOfProductsOnCart() {
-        return await this.shoppingCartBtn.$('//android.widget.TextView[@text]').getText();
+        return await this.cartCount.getText();
     }
 
     async getProductsList() {

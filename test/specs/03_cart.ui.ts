@@ -14,15 +14,16 @@ describe('Validate the correct behavior of the cart functionality on the app', (
 
     it('Confirm that products can be added to the cart from the Product Listing Page (PLP)', async () => {
         const productNames = products.map(product => product.name);
-        const productsNumber = productNames.length;
+        const expectedCount = String(productNames.length);
 
         await AllureHelper.step('Add one or more products to the shopping cart from the Product Listing Page (PLP)', async () => {
             await ProductListPage.addProductsToCartFromPLP(productNames);
         })
 
         await AllureHelper.step('Verify that the cart icon reflects the correct number of items added', async () => {
-            const actualProducts = await ProductListPage.getTotalOfProductsOnCart();
-            expect(actualProducts.length).toHaveText(String(productsNumber));
+            const cartCount = ProductListPage.cartCount;
+            await expect(cartCount).toBeDisplayed();
+            await expect(cartCount).toHaveText(expectedCount);
         })
     })
 
