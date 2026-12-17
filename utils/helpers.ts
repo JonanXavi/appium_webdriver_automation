@@ -4,15 +4,6 @@ import ProductListPage from '../test/pages/product/plp_page.ts';
 import { ENV } from './env';
 import allure from '@wdio/allure-reporter';
 
-export async function restartApp() {
-    const appPackage = ENV.PACKAGE;
-
-    // @ts-ignore
-    await driver.terminateApp(appPackage);
-    // @ts-ignore
-    await driver.activateApp(appPackage);
-}
-
 export async function prepareLogin() {
     const appId = ENV.PACKAGE;
     if (!appId) throw new Error('APP_PACKAGE is required to reset the Android test app');
