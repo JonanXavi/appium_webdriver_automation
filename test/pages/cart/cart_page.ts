@@ -2,29 +2,27 @@ import { $, $$ } from '@wdio/globals';
 import { Gestures } from '../../../utils/gestures.ts';
 
 class CartPage {
-    public get cartList() { return $$('//*[@content-desc="test-Description"]//android.widget.TextView[1]'); }
+    public get cartHeader() { return $('//android.widget.TextView[@text="YOUR CART"]'); }
+    public get cartRows() { return $$('//*[@content-desc="test-Cart Content"]//*[@content-desc="test-Item"]'); }
+    public get cartList() { return $$('//*[@content-desc="test-Description"]/android.widget.TextView[1][following-sibling::android.widget.TextView]'); }
+    public get cartScrollView() { return $('//android.widget.ScrollView'); }
     public get deleteBtn() { return $('~test-Delete'); }
 
-    async getCartProductNames(expectedCount: number) {
-        const names: string[] = [];
+    async getCartProductNames() {
+        const namesByElementId = new Map<string, string>();
+        let canScrollMore = true;
 
-        for (let i = 1; i <= expectedCount; i++) {
-            const locator = `(//android.view.ViewGroup[@content-desc="test-Description"]//android.widget.TextView[1])[${i}]`;
-            const productName = await $(locator);
+        while (true) {
+            for (const productName of await this.cartList) {
+                if (!namesByElementId.has(productName.elementId)) {
+                    namesByElementId.set(productName.elementId, (await productName.getText()).trim());
+                }
+            }
 
-            await productName.scrollIntoView();
-            const name = (await productName.getText()).trim();
-            names.push(name);
+            if (!canScrollMore) return [...namesByElementId.values()];
+
+            canScrollMore = await Gestures.scroll(this.cartScrollView, 'down');
         }
-
-        return names;
-    }
-
-    async isProductInCart(productName: string){
-        await new Promise(resolve => setTimeout(resolve, 2000));
-        const product = await $(`//android.widget.TextView[@text="${productName}"]`);
-        await product.scrollIntoView();
-        return product.isDisplayed();
     }
 
     async swipeProduct() {
@@ -34,10 +32,6 @@ class CartPage {
 
     async clickDeleteProductButton() {
         await this.deleteBtn.click();
-    }
-
-    async isCartEmpty() {
-        return await $('~test-Item').isDisplayed();
     }
 }
 

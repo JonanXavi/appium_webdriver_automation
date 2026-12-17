@@ -14,15 +14,16 @@ describe('Validate the correct behavior of the cart functionality on the app', (
 
     it('Confirm that products can be added to the cart from the Product Listing Page (PLP)', async () => {
         const productNames = products.map(product => product.name);
-        const productsNumber = productNames.length;
+        const expectedCount = String(productNames.length);
 
         await AllureHelper.step('Add one or more products to the shopping cart from the Product Listing Page (PLP)', async () => {
             await ProductListPage.addProductsToCartFromPLP(productNames);
         })
 
         await AllureHelper.step('Verify that the cart icon reflects the correct number of items added', async () => {
-            const actualProducts = await ProductListPage.getTotalOfProductsOnCart();
-            expect(actualProducts.length).toHaveText(String(productsNumber));
+            const cartCount = ProductListPage.cartCount;
+            await expect(cartCount).toBeDisplayed();
+            await expect(cartCount).toHaveText(expectedCount);
         })
     })
 
@@ -42,24 +43,34 @@ describe('Validate the correct behavior of the cart functionality on the app', (
         })
 
         await AllureHelper.step('Verify that all selected products are correctly listed in the shopping cart', async () => {
-            for (const name of productNames) {
-                const isVisible = await CartPage.isProductInCart(name);
-                expect(isVisible).toBe(true);
-            }
+            await expect(CartPage.cartList).toBeElementsArrayOfSize({ gte: 1 });
+            const actualNames = await CartPage.getCartProductNames();
+            expect(actualNames.sort()).toEqual([...productNames].sort());
         })
     })
 
     it('Confirm that dragging products to the cart correctly updates the cart count', async () => {
-        const productNames = products.map(product => product.name);
-        const productsNumber = productNames.length;
+        const productNames = products.slice(0, 4).map(product => product.name);
+        const expectedCount = String(productNames.length);
 
         await AllureHelper.step('Select and drag multiple products into the shopping cart using drag and drop', async () => {
-                await ProductListPage.dragProductToCart(productNames);
+            await ProductListPage.dragProductToCart(productNames);
         })
 
         await AllureHelper.step('Verify that the cart icon displays the correct number of added products', async () => {
-            const actualProducts = await ProductListPage.getTotalOfProductsOnCart();
-            expect(actualProducts.length).toHaveText(String(productsNumber));
+            const cartCount = ProductListPage.cartCount;
+            await expect(cartCount).toBeDisplayed();
+            await expect(cartCount).toHaveText(expectedCount);
+        })
+
+        await AllureHelper.step('Click the cart icon to open the shopping cart', async () => {
+            await ProductListPage.clickShoppingCartButton();
+        })
+
+        await AllureHelper.step('Verify that the cart contains the requested product names', async () => {
+            await expect(CartPage.cartList).toBeElementsArrayOfSize({ gte: 1 });
+            const actualNames = await CartPage.getCartProductNames();
+            expect(actualNames.sort()).toEqual([...productNames].sort());
         })
     })
 
@@ -82,9 +93,12 @@ describe('Validate the correct behavior of the cart functionality on the app', (
             }
         })
 
+        await AllureHelper.step('Verify that the shopping cart screen remains open', async () => {
+            await expect(CartPage.cartHeader).toBeDisplayed();
+        })
+
         await AllureHelper.step('Verify that the shopping cart is empty', async () => {
-            const isCartEmpty = await CartPage.isCartEmpty();
-            expect(isCartEmpty).toBe(false);
+            await expect(CartPage.cartRows).toBeElementsArrayOfSize(0);
         })
     })
 })

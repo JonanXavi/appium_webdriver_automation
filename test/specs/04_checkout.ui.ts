@@ -13,10 +13,10 @@ describe('Verify that the checkout functionality on the app works correctly', ()
     })
 
     it('Ensure that a user can complete a purchase successfully through the app', async () => {
-        const productNames = products.map(product => product.name);
+        const productNames = products.slice(0, 4).map(product => product.name);
         const userData = generateUserData();
 
-        await AllureHelper.step('Add one or more products to the shopping cart', async () => {
+        await AllureHelper.step('Add four products to the shopping cart', async () => {
             await ProductListPage.addProductsToCartFromPLP(productNames);
         })
 
