@@ -1,5 +1,5 @@
 import { expect } from '@wdio/globals'
-import { AllureHelper, restartApp } from '../../utils/helpers.ts';
+import { AllureHelper, prepareLogin } from '../../utils/helpers.ts';
 import AuthPage from '../pages/auth/auth_page.ts';
 import ProductListPage from '../pages/product/plp_page.ts'
 import SettingsPage from '../pages/menu/settings_page.ts';
@@ -7,7 +7,7 @@ import users from '../../data/users.json';
 
 describe('Validate the correct behavior of the login functionality on the app', () => {
     beforeEach(async () => {
-        await restartApp();
+        await prepareLogin();
     })
 
     it('Confirm that the username field is validated as required in the login form', async () => {
