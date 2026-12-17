@@ -9,6 +9,7 @@ class ProductDetailPage {
 
     async clickBackToProductButton() {
         await this.backToProductBtn.click();
+        await this.backToProductBtn.waitForExist({ reverse: true });
     }
 
     async clickAddToCartButton() {
