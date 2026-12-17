@@ -93,6 +93,10 @@ describe('Validate the correct behavior of the cart functionality on the app', (
             }
         })
 
+        await AllureHelper.step('Verify that the shopping cart screen remains open', async () => {
+            await expect(CartPage.cartHeader).toBeDisplayed();
+        })
+
         await AllureHelper.step('Verify that the shopping cart is empty', async () => {
             const isCartEmpty = await CartPage.isCartEmpty();
             expect(isCartEmpty).toBe(false);

@@ -2,6 +2,7 @@ import { $, $$ } from '@wdio/globals';
 import { Gestures } from '../../../utils/gestures.ts';
 
 class CartPage {
+    public get cartHeader() { return $('//android.widget.TextView[@text="YOUR CART"]'); }
     public get cartList() { return $$('//*[@content-desc="test-Description"]/android.widget.TextView[1][following-sibling::android.widget.TextView]'); }
     public get cartScrollView() { return $('//android.widget.ScrollView'); }
     public get deleteBtn() { return $('~test-Delete'); }
