@@ -4,6 +4,6 @@ export const generateUserData = () => {
     return {
         firstName: faker.person.firstName(),
         lastName: faker.person.lastName(),
-        zip: faker.location.zipCode()
+        zip: faker.location.zipCode(),
     };
-}
+};

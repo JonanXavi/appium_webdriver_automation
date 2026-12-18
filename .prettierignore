@@ -1,0 +1,19 @@
+# Format only TypeScript, JSON, and Markdown
+*
+!*/
+!*.ts
+!*.json
+!*.md
+
+# Dependencies and artifacts
+node_modules/
+/apps/
+/videos/
+/allure-results/
+/allure-report/
+/coverage/
+
+# Local settings and documents
+/.agents/
+/.aws/
+/.codex/
