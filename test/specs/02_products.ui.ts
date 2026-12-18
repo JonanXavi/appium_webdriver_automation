@@ -1,14 +1,12 @@
 import { expect } from '@wdio/globals'
-import { AllureHelper, restartApp } from '../../utils/helpers.ts';
-import AuthPage from '../pages/auth/auth_page.ts';
+import { AllureHelper, prepareCatalog } from '../../utils/helpers.ts';
 import ProductListPage from '../pages/product/plp_page.ts'
 import ProductDetailPage from '../pages/product/pdp_page.ts'
 import products from '../../data/products.json';
 
 describe('Validate the correct behavior of the products on the app', () => {
     beforeEach(async () => {
-        await restartApp();
-        await AuthPage.login();
+        await prepareCatalog();
     })
 
     it('Confirm that all products are properly displayed on the Product Listing Page (PLP)', async () => {

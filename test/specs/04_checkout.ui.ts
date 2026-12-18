@@ -1,15 +1,13 @@
 import { expect } from '@wdio/globals'
-import { AllureHelper, restartApp } from '../../utils/helpers.ts';
+import { AllureHelper, prepareCatalog } from '../../utils/helpers.ts';
 import { generateUserData } from '../../utils/testdata.ts';
-import AuthPage from '../pages/auth/auth_page.ts';
 import ProductListPage from '../pages/product/plp_page.ts'
 import CheckoutPage from '../pages/checkout/checkout_page.ts'
 import products from '../../data/products.json';
 
 describe('Verify that the checkout functionality on the app works correctly', () => {
     beforeEach(async () => {
-        await restartApp();
-        await AuthPage.login();
+        await prepareCatalog();
     })
 
     it('Ensure that a user can complete a purchase successfully through the app', async () => {
