@@ -1,24 +1,73 @@
-# WebdriverIO Appium Automation
+![Node.js](https://img.shields.io/badge/Node.js-24.22.3-339933?logo=node.js&logoColor=white)
+![WebdriverIO](https://img.shields.io/badge/WebdriverIO-10.2.0-orange?logo=webdriverio)
+![Appium](https://img.shields.io/badge/Appium-4.1.0-blue)
+![Android](https://img.shields.io/badge/Android-UiAutomator2-3DDC84?logo=android)
+![Allure](https://img.shields.io/badge/Allure-Reporting-orange)
 
-This project uses the WebdriverIO framework with Appium and TypeScript to perform end-to-end (E2E) testing. The goal is to provide a scalable, efficient, and easily maintainable solution for validating functionalities.
+# WebdriverIO & Appium Android Automation Framework
+
+This framework uses WebdriverIO, Appium, and TypeScript to automate the native Android version of Sauce Labs Swag Labs.
+
+---
+
+## 🎯 Why this project matters
+
+The suite exercises a mobile purchase journey from login through checkout and captures evidence that QA can use to investigate failures.
+
+---
+
+## ⭐ Key Features
+
+- Android UI automation on an emulator or a connected device
+- Page Object Model with reusable gesture utilities
+- Environment-based device and APK selection using `.env`
+- Allure reporting with per-attempt failure videos
+- Code quality checks with ESLint and Prettier
+
+---
+
+## 🏭 Architecture
+
+| Layer        | Responsibility                             |
+| ------------ | ------------------------------------------ |
+| UI Specs     | Login, catalog, cart, and checkout tests   |
+| Page Objects | Screen locators and interactions           |
+| Test Data    | Product and user fixtures                  |
+| Utilities    | Gestures, environment variables, and setup |
+| Reporting    | Allure results and failure evidence        |
+
+---
 
 ## 📋 Requirements
 
-To run the project, the following requirements must be met:
-
-- [Node.js](https://nodejs.org/) (version 20 or higher)
+- [Node.js](https://nodejs.org/) (24.x, or 26 and later)
 - [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
-- [allure-npm](https://github.com/allure-framework/allure-npm)
-- [Android Studio](https://developer.android.com/studio) (Virtual Device)
-- [Appium Server](https://github.com/appium/appium)
+- [Java JDK](https://www.oracle.com/java/technologies/downloads/#java25)
+- [Android SDK](https://developer.android.com/studio) (Virtual Device)
+
+---
 
 ## ⚙️ Installation
 
-To install the project dependencies, run the following command in the root of the repository:
+Clone the repository and navigate into the project:
+
+```bash
+git clone https://github.com/JonanXavi/appium_webdriver_automation
+```
+
+Navigate into the project:
+
+```bash
+cd appium_webdriver_automation
+```
+
+Install dependencies:
 
 ```bash
 npm install
 ```
+
+---
 
 ## 🌎 Environment Configuration
 
