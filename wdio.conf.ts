@@ -27,13 +27,13 @@ export const config: WebdriverIO.Config = {
     capabilities: [{
         platformName: 'Android',
         'appium:deviceName': ENV.DEVICE,
-        'appium:udid': ENV.UDID,
+        ...(ENV.AVD
+            ? { 'appium:avd': ENV.AVD, 'appium:avdLaunchTimeout': 120000 }
+            : { 'appium:udid': ENV.UDID }),
         'appium:automationName': ENV.DRIVER,
         'appium:appPackage': ENV.PACKAGE,
         'appium:appWaitPackage': ENV.PACKAGE,
         'appium:appActivity': ENV.ACTIVITY,
-        'appium:avd': ENV.DEVICE,
-        'appium:avdLaunchTimeout': 120000,
         'appium:app': resolve(__dirname, 'apps', ENV.APP || 'android-saucelabs.apk'),
         'appium:autoGrantPermissions': true,
         'appium:noReset': false
