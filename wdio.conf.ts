@@ -1,5 +1,5 @@
 import { ENV } from './utils/env';
-import { resolve } from 'node:path';
+import { basename, resolve } from 'node:path';
 import fs from 'node:fs';
 import allure from '@wdio/allure-reporter';
 
@@ -88,7 +88,9 @@ export const config: WebdriverIO.Config = {
 
         if (!passed && videoBase64) {
             const buffer = Buffer.from(videoBase64, 'base64');
-            const filePath = `./videos/${test.title.replace(/\s+/g, '_')}.mp4`;
+            const attempt = (test._currentRetry ?? 0) + 1;
+            const videoName = `${basename(test.file)}__${test.title}`.replace(/[^\p{L}\p{N}._-]+/gu, '_');
+            const filePath = resolve(videoDir, `${videoName}__attempt-${attempt}.mp4`);
             fs.writeFileSync(filePath, buffer);
             allure.addAttachment('Execution video', buffer, 'video/mp4');
         }
