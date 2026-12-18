@@ -2,6 +2,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default [
+    { ignores: ['**/*.{js,cjs,mjs}'] },
     {
         files: ['test/**/*.ts', 'utils/**/*.ts', 'wdio.conf.ts'],
         languageOptions: {

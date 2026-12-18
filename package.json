@@ -4,10 +4,13 @@
   "description": "Mobile automation project with webdriver",
   "main": "index.ts",
   "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "pretest": "eslint .",
     "test:ui-headed": "rimraf allure-results && npx wdio run ./wdio.conf.ts",
-    "test:report": "npx allure generate ./allure-results --clean --single-file",
-    "lint": "eslint test utils wdio.conf.ts",
-    "lint:fix": "npm run lint -- --fix"
+    "test:report": "npx allure generate ./allure-results --clean --single-file"
   },
   "keywords": [
     "webdriver",
@@ -29,6 +32,7 @@
     "appium-uiautomator2-driver": "10.8.6",
     "eslint": "^10.17.0",
     "globals": "^16.5.0",
+    "prettier": "^3.10.3",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.76.0",
     "wdio-wait-for": "^3.1.0"

@@ -1,0 +1,12 @@
+{
+  "endOfLine": "crlf",
+  "overrides": [
+    {
+      "files": "*.ts",
+      "options": {
+        "singleQuote": true,
+        "tabWidth": 4
+      }
+    }
+  ]
+}
