@@ -28,35 +28,32 @@ if (!fs.existsSync(videoDir)) {
 }
 
 export const config: WebdriverIO.Config = {
-
     runner: 'local',
     tsConfigPath: './tsconfig.json',
 
     hostname: ENV.HOST,
     port,
 
-    specs: [
-        './test/specs/**/*.ts'
-    ],
+    specs: ['./test/specs/**/*.ts'],
     exclude: [
         // 'path/to/excluded/files'
     ],
 
     maxInstances: 1,
-    capabilities: [{
-        platformName: 'Android',
-        'appium:deviceName': ENV.DEVICE,
-        ...(ENV.AVD
-            ? { 'appium:avd': ENV.AVD, 'appium:avdLaunchTimeout': 120000 }
-            : { 'appium:udid': ENV.UDID }),
-        'appium:automationName': ENV.DRIVER,
-        'appium:appPackage': ENV.PACKAGE,
-        'appium:appWaitPackage': ENV.PACKAGE,
-        'appium:appActivity': ENV.ACTIVITY,
-        'appium:app': appPath,
-        'appium:autoGrantPermissions': true,
-        'appium:noReset': false
-    }],
+    capabilities: [
+        {
+            platformName: 'Android',
+            'appium:deviceName': ENV.DEVICE,
+            ...(ENV.AVD ? { 'appium:avd': ENV.AVD, 'appium:avdLaunchTimeout': 120000 } : { 'appium:udid': ENV.UDID }),
+            'appium:automationName': ENV.DRIVER,
+            'appium:appPackage': ENV.PACKAGE,
+            'appium:appWaitPackage': ENV.PACKAGE,
+            'appium:appActivity': ENV.ACTIVITY,
+            'appium:app': appPath,
+            'appium:autoGrantPermissions': true,
+            'appium:noReset': false,
+        },
+    ],
 
     logLevel: 'info',
     bail: 0,
@@ -66,17 +63,20 @@ export const config: WebdriverIO.Config = {
     services: [['appium', { args: { port } }]],
     framework: 'mocha',
     reporters: [
-        ['allure', {
-            outputDir: 'allure-results',
-            disableWebdriverStepsReporting: true,
-            disableWebdriverScreenshotsReporting: false,
-        }],
+        [
+            'allure',
+            {
+                outputDir: 'allure-results',
+                disableWebdriverStepsReporting: true,
+                disableWebdriverScreenshotsReporting: false,
+            },
+        ],
     ],
     mochaOpts: {
         ui: 'bdd',
         timeout: 60000,
         retries: 1,
-        bail: false
+        bail: false,
     },
 
     beforeTest: async function () {
@@ -95,4 +95,4 @@ export const config: WebdriverIO.Config = {
             await allure.addAttachment(`Execution video (attempt ${attempt})`, buffer, 'video/mp4');
         }
     },
-}
+};
