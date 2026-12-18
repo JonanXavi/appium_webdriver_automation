@@ -71,25 +71,50 @@ npm install
 
 ## 🌎 Environment Configuration
 
-To configure the device that will execute the project, it is necessary to define the execution environment `.env` file.
+Copy `.env.example` to `.env` in the project root:
 
-Example of `.env`:
+```bash
+cp .env.example .env
+```
+
+The repository includes Sauce Labs Swag Labs 2.7.1 at `apps/android-saucelabs.apk`. To use another build, place its APK in `apps/` and set `APP` to the filename. Set `APP_PACKAGE` and `APP_ACTIVITY` to match the APK.
+
+### Android Emulator (AVD)
+
+Create an AVD in Android Studio's Device Manager. Use `emulator -list-avds` to find its exact name. Appium starts the selected AVD if needed. [UiAutomator2 emulator capabilities](https://appium.github.io/appium-uiautomator2-driver/latest/reference/capabilities/#avd)
+
+Example of `.env` for the verified `Pixel_7a` AVD:
 
 ```ini
 APPIUM_HOST=127.0.0.1
 APPIUM_PORT=4723
 DEVICE_NAME=Pixel_7a
-DEVICE_UDID=emulator-5554
+DEVICE_UDID=
+AVD_NAME=Pixel_7a
 AUTOMATION_NAME=UiAutomator2
 APP_PACKAGE=com.swaglabsmobileapp
 APP_ACTIVITY=.MainActivity
 APP=android-saucelabs.apk
 ```
 
+### Physical Android Device
+
+Enable USB debugging, connect the device, and accept the debugging prompt. Run `adb devices -l` and copy the serial number of the entry marked `device`. [Android Debug Bridge setup](https://developer.android.com/tools/adb#Enabling)
+
+Keep the Appium and APK settings above and replace the three device settings:
+
+```ini
+DEVICE_NAME=Android
+DEVICE_UDID=<serial-from-adb>
+AVD_NAME=
+```
+
+---
+
 ## 🚀 Running Tests
 
 > [!CAUTION]
-> Test execution requires either an active emulator or a physical device connected to the computer with debugging mode enabled.
+> For physical-device runs, keep the Android device connected with USB debugging enabled.
 
 ### Run Tests
 
