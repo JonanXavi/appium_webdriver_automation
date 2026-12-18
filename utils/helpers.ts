@@ -27,14 +27,14 @@ export async function prepareCatalog() {
 
 export class AllureHelper {
     static async step(description: string, fn: () => Promise<void>) {
-        allure.startStep(description);
+        await allure.startStep(description);
         try {
             await fn();
             // @ts-ignore
-            allure.endStep('passed');
+            await allure.endStep('passed');
         } catch (err) {
             // @ts-ignore
-            allure.endStep('failed');
+            await allure.endStep('failed');
             throw err;
         }
     }
