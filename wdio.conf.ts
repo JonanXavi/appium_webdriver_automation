@@ -1,11 +1,12 @@
 import { ENV } from './utils/env';
-import { resolve } from 'path';
-import fs from 'fs';
+import { resolve } from 'node:path';
+import fs from 'node:fs';
 import allure from '@wdio/allure-reporter';
 
 const configuredPort = ENV.PORT?.trim();
 const portText = configuredPort || '4723';
 const port = Number(portText);
+
 if (!/^\d+$/.test(portText) || port < 1 || port > 65535) {
     throw new Error(`APPIUM_PORT must be an integer between 1 and 65535. Received "${portText}".`);
 }
@@ -62,7 +63,7 @@ export const config: WebdriverIO.Config = {
     waitforTimeout: 15000,
     connectionRetryTimeout: 120000,
     connectionRetryCount: 3,
-    services: [configuredPort ? ['appium', { args: { port } }] : 'appium'],
+    services: [['appium', { args: { port } }]],
     framework: 'mocha',
     reporters: [
         ['allure', {
