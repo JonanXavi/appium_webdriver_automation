@@ -2,11 +2,21 @@ import { $, $$ } from '@wdio/globals';
 import { Gestures } from '../../../utils/gestures.ts';
 
 class CartPage {
-    public get cartHeader() { return $('//android.widget.TextView[@text="YOUR CART"]'); }
-    public get cartRows() { return $$('//*[@content-desc="test-Cart Content"]//*[@content-desc="test-Item"]'); }
-    public get cartList() { return $$('//*[@content-desc="test-Description"]/android.widget.TextView[1][following-sibling::android.widget.TextView]'); }
-    public get cartScrollView() { return $('//android.widget.ScrollView'); }
-    public get deleteBtn() { return $('~test-Delete'); }
+    public get cartHeader() {
+        return $('//android.widget.TextView[@text="YOUR CART"]');
+    }
+    public get cartRows() {
+        return $$('//*[@content-desc="test-Cart Content"]//*[@content-desc="test-Item"]');
+    }
+    public get cartList() {
+        return $$('//*[@content-desc="test-Description"]/android.widget.TextView[1][following-sibling::android.widget.TextView]');
+    }
+    public get cartScrollView() {
+        return $('//android.widget.ScrollView');
+    }
+    public get deleteBtn() {
+        return $('~test-Delete');
+    }
 
     async getCartProductNames() {
         const namesByElementId = new Map<string, string>();

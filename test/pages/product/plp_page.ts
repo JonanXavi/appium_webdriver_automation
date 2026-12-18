@@ -1,13 +1,25 @@
 import { $ } from '@wdio/globals';
-import { Gestures } from "../../../utils/gestures.ts";
+import { Gestures } from '../../../utils/gestures.ts';
 
 class ProductListPage {
-    public get menuBtn() { return $('~test-Menu'); }
-    public get shoppingCartBtn() { return $('~test-Cart'); }
-    public get cartCount() { return this.shoppingCartBtn.$('.//android.widget.TextView[@text]'); }
-    public get productsHeader() { return $('//android.widget.TextView[@text=\"PRODUCTS\"]'); }
-    public get productList() { return $('//android.widget.ScrollView'); }
-    public get dropZone() { return $('~test-Cart drop zone'); }
+    public get menuBtn() {
+        return $('~test-Menu');
+    }
+    public get shoppingCartBtn() {
+        return $('~test-Cart');
+    }
+    public get cartCount() {
+        return this.shoppingCartBtn.$('.//android.widget.TextView[@text]');
+    }
+    public get productsHeader() {
+        return $('//android.widget.TextView[@text=\"PRODUCTS\"]');
+    }
+    public get productList() {
+        return $('//android.widget.ScrollView');
+    }
+    public get dropZone() {
+        return $('~test-Cart drop zone');
+    }
 
     private productTitleSelector(name: string) {
         return `//android.widget.TextView[@content-desc="test-Item title" and @text="${name}"]`;
@@ -18,7 +30,9 @@ class ProductListPage {
     }
 
     public productPriceFor(name: string) {
-        return $(`${this.productTitleSelector(name)}/ancestor::*[@content-desc="test-Item"][1]//android.widget.TextView[@content-desc="test-Price"]`);
+        return $(
+            `${this.productTitleSelector(name)}/ancestor::*[@content-desc="test-Item"][1]//android.widget.TextView[@content-desc="test-Price"]`
+        );
     }
 
     public productAddButtonFor(name: string) {
@@ -73,7 +87,6 @@ class ProductListPage {
         await productName.scrollIntoView();
         await productName.click();
     }
-
 }
 
 export default new ProductListPage();

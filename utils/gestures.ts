@@ -8,7 +8,7 @@ export const Gestures = {
         await source.dragAndDrop(targetEl);
     },
 
-    async swipe(element: ChainablePromiseElement, direction: "left" | "right" | "up" | "down", percent = 0.75) {
+    async swipe(element: ChainablePromiseElement, direction: 'left' | 'right' | 'up' | 'down', percent = 0.75) {
         await element.waitForEnabled();
 
         await driver.execute('mobile: swipeGesture', {
@@ -18,7 +18,7 @@ export const Gestures = {
         });
     },
 
-    async scroll(element: ChainablePromiseElement, direction: "up" | "down") {
+    async scroll(element: ChainablePromiseElement, direction: 'up' | 'down') {
         const canScrollMore = await driver.execute('mobile: scrollGesture', {
             elementId: await element.elementId,
             direction,

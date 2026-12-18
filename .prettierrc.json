@@ -1,0 +1,17 @@
+{
+  "endOfLine": "crlf",
+  "overrides": [
+    {
+      "files": "*.ts",
+      "options": {
+        "semi": true,
+        "singleQuote": true,
+        "printWidth": 140,
+        "trailingComma": "es5",
+        "tabWidth": 4,
+        "useTabs": false,
+        "endOfLine": "lf"
+      }
+    }
+  ]
+}
