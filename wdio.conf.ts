@@ -92,7 +92,7 @@ export const config: WebdriverIO.Config = {
             const videoName = `${basename(test.file)}__${test.title}`.replace(/[^\p{L}\p{N}._-]+/gu, '_');
             const filePath = resolve(videoDir, `${videoName}__attempt-${attempt}.mp4`);
             fs.writeFileSync(filePath, buffer);
-            allure.addAttachment('Execution video', buffer, 'video/mp4');
+            await allure.addAttachment(`Execution video (attempt ${attempt})`, buffer, 'video/mp4');
         }
     },
 }
