@@ -10,7 +10,8 @@
     "format:check": "prettier --check .",
     "pretest": "eslint .",
     "test:ui-headed": "rimraf allure-results && npx wdio run ./wdio.conf.ts",
-    "test:report": "npx allure generate ./allure-results --clean --single-file"
+    "test:report": "allure generate ./allure-results --clean --single-file",
+    "report:open": "allure open allure-report"
   },
   "keywords": [
     "webdriver",

@@ -111,23 +111,43 @@ AVD_NAME=
 
 ---
 
+## 🧪 Test Coverage
+
+### Android UI (Swag Labs)
+
+- **Login (6)** — required fields, invalid credentials, locked user, successful login, and logout.
+- **Catalog (2)** — product listing and product detail pages.
+- **Cart (4)** — add from the listing and detail pages, drag products to the cart, and remove products with a swipe.
+- **Checkout (1)** — complete a purchase.
+
+---
+
 ## 🚀 Running Tests
 
-> [!CAUTION]
-> For physical-device runs, keep the Android device connected with USB debugging enabled.
+The headed command runs all 13 Android tests on the device configured in `.env`. WebdriverIO starts the local Appium server and allows one retry per failed test.
 
-### Run Tests
+### Run Android UI Tests - Headed
+
+From the project root, run:
 
 ```bash
 npm run test:ui-headed
 ```
 
-## 📊 Generating Reports
+---
 
-To generate and view the test report with **Allure**, run:
+## 📊 Reporting (Allure)
+
+### Generate Report
 
 ```bash
 npm run test:report
+```
+
+### View Allure Report
+
+```bash
+npm run report:open
 ```
 
 This will generate the reports in the `allure-results` folder.
@@ -136,23 +156,29 @@ This will generate the reports in the `allure-results` folder.
 
 ```bash
 📁 appium_webdriver_automation
-├── 📁 allure-report
-├── 📁 allure-results
-├── 📁 apps
-├── 📁 data
-├── 📁 test
-│   ├── 📁 pages
-│   └── 📁 specs
-├── 📁 utils
-├── 📁 videos
-├── 🔐 .env
-├── 🚫 .gitignore
-├── 📦 package.json
-├── 📦 package-lock.json
-├── 📃 README.md
-├── 🔧 tsconfig.json
-└── 🔧 wdio.conf.ts
+├── 📁 allure-report               # Generated HTML report
+├── 📁 allure-results              # Raw Allure results and attachments
+├── 📁 apps                        # Android application packages
+│   └── 📦 android-saucelabs.apk   # Swag Labs Android app
+├── 📁 data                        # Static test fixtures
+├── 📁 test                        # Android test code
+│   ├── 📁 pages                   # Page Objects grouped by screen
+│   └── 📁 specs                   # End-to-end test scenarios
+├── 📁 utils                       # Shared test utilities
+├── 📁 videos                      # MP4 recordings of failed attempts
+├── 📄 .env.example                # Template for local settings
+├── 🚫 .gitignore                  # Files and folders excluded from Git
+├── 🚫 .prettierignore             # Files and folders excluded from formatting
+├── 🔧 .prettierrc.json            # Prettier formatting rules
+├── 🔧 eslint.config.mjs           # ESLint configuration
+├── 📦 package.json                # Project dependencies and npm scripts
+├── 📦 package-lock.json           # Locked dependency versions
+├── 📃 README.md                   # Project setup and usage
+├── 🔧 tsconfig.json               # TypeScript compiler settings
+└── 🔧 wdio.conf.ts                # WebdriverIO, Appium, and Allure configuration
 ```
+
+---
 
 ## Author
 
