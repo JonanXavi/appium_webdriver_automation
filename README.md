@@ -140,9 +140,13 @@ npm run test:ui-headed
 
 ### Generate Report
 
+Run this command after the test suite finishes:
+
 ```bash
 npm run test:report
 ```
+
+The command reads the raw results and attachments in `allure-results/` and generates `allure-report/index.html`.
 
 ### View Allure Report
 
@@ -150,7 +154,13 @@ npm run test:report
 npm run report:open
 ```
 
-This will generate the reports in the `allure-results` folder.
+### Includes
+
+- Final test status, duration, and test steps.
+- The outcome of earlier attempts in the test's **Retries** tab.
+- An `Execution video (attempt N)` attachment for each failed attempt with a recording. The MP4 files are also saved in `videos/`.
+
+---
 
 ## 📂 Project Structure
 
