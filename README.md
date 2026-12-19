@@ -190,6 +190,26 @@ npm run report:open
 
 ---
 
+## 🧹 Code Quality & Formatting
+
+### ESLint
+
+Run lint validation:
+
+```bash
+npm run pretest
+```
+
+### Prettier
+
+Format project:
+
+```bash
+npm run format
+```
+
+---
+
 ## Author
 
 - [@jonanxavi](https://www.github.com/jonanxavi)
